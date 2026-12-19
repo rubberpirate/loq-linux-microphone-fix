@@ -1,0 +1,12 @@
+[Unit]
+Description=Lenovo LOQ internal microphone gain and noise suppression
+After=pipewire-pulse.socket wireplumber.service
+Wants=wireplumber.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/loq-internal-mic.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
